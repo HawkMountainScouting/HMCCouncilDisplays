@@ -78,7 +78,7 @@ footer{margin-top:20px;color:rgba(255,255,255,.55);font-size:12px;text-align:cen
 
   .attendance-inputs{
     display:grid!important;
-    grid-template-columns:2fr 1fr 1fr!important;
+    grid-template-columns:2fr 2fr 1fr 1fr!important;
     gap:14px!important;
   }
 
@@ -175,8 +175,12 @@ footer{margin-top:20px;color:rgba(255,255,255,.55);font-size:12px;text-align:cen
 <h2>Weekend Attendance</h2>
 <div class="attendance-inputs">
   <div class="field">
-    <label for="unitName">Lodge, Campsite, or Group</label>
-    <input id="unitName" type="text" placeholder="Enter name">
+    <label for="unitName">Unit or Group</label>
+    <input id="unitName" type="text" placeholder="Example: Pack 123">
+  </div>
+  <div class="field">
+    <label for="locationName">Lodge, Campsite, or Event</label>
+    <input id="locationName" type="text" placeholder="Enter name">
   </div>
   <div class="field">
     <label for="youth">Youth attending</label>
@@ -311,6 +315,7 @@ youth.addEventListener('input',update);
 adults.addEventListener('input',update);
 document.getElementById('reset').addEventListener('click',()=>{
   document.getElementById('unitName').value='';
+  document.getElementById('locationName').value='';
   youth.value=0;
   adults.value=0;
   document.getElementById('unitName').focus();
